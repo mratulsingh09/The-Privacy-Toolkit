@@ -9,7 +9,7 @@ const GROUPS = [
   ['Device', ['Camera Make', 'Camera Model'], 'Links your photos to each other, and to you.'],
   ['Time', ['Date Taken'], 'Reveals routines: when you’re home, when you’re away.'],
   ['Software', ['Software'], 'Minor on its own. Helps fingerprint the device.'],
-  ['Other', ['Other Details'], 'Can include a name, a serial number or a caption.'],
+  ['Other', ['Author', 'Copyright', 'Caption', 'Serial Number', 'Other Details'], 'Can include a name, a serial number or a caption.'],
 ];
 
 function humanDate(v) {

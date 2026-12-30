@@ -27,7 +27,11 @@ async function readTags(file) {
   return webp['XMP '] ? { ...t, xmp: true } : t;
 }
 
-const SHOWN = ['latitude', 'longitude', 'GPSLatitude', 'GPSLongitude', 'GPSLatitudeRef', 'GPSLongitudeRef', 'DateTimeOriginal', 'Make', 'Model', 'Software'];
+const SHOWN = [
+  'latitude', 'longitude', 'GPSLatitude', 'GPSLongitude', 'GPSLatitudeRef', 'GPSLongitudeRef',
+  'DateTimeOriginal', 'Make', 'Model', 'Software',
+  'Artist', 'Copyright', 'ImageDescription', 'Caption', 'BodySerialNumber', 'SerialNumber', 'LensSerialNumber',
+];
 
 /** What the photo says, by the names the report shows. {} = the file holds no metadata. Throws if it can't be read. */
 export async function readMeta(file) {
@@ -47,6 +51,12 @@ export async function readMeta(file) {
   if (t.Make) m['Camera Make'] = String(t.Make).trim();
   if (t.Model) m['Camera Model'] = String(t.Model).trim();
   if (t.Software) m.Software = String(t.Software).trim();
+  if (t.Artist) m.Author = String(t.Artist).trim();
+  if (t.Copyright) m.Copyright = String(t.Copyright).trim();
+  const caption = t.ImageDescription || t.Caption;
+  if (caption) m.Caption = String(caption).trim();
+  const serial = t.BodySerialNumber || t.SerialNumber || t.LensSerialNumber;
+  if (serial) m['Serial Number'] = String(serial).trim();
   // Never call a file clean while something is left in it.
   const more = Object.keys(t).filter((k) => !SHOWN.includes(k)).length;
   if (more) m['Other Details'] = `${more} more`;

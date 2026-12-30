@@ -19,7 +19,7 @@ const webp = (name, data) => {
 const ARTIST = 0x013b, MAKE = 0x010f;
 
 test('a photo that only holds a name is not called clean', async () => {
-  assert.deepEqual(await readMeta(jpeg(tiff(ARTIST, 'Asha Example'))), { 'Other Details': '1 more' });
+  assert.deepEqual(await readMeta(jpeg(tiff(ARTIST, 'Asha Example'))), { Author: 'Asha Example' });
 });
 test('a WEBP is read too', async () => {
   assert.deepEqual(await readMeta(webp('EXIF', tiff(MAKE, 'Camera Co'))), { 'Camera Make': 'Camera Co' });
